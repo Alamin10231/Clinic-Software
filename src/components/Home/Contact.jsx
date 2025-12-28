@@ -2,8 +2,10 @@ import React, { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { postContact } from "../../api/api.js";
 import { Mail, Phone, Send } from "lucide-react";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -32,14 +34,13 @@ export default function Contact() {
         {/* Header */}
         <div className="text-center mb-6">
           <h2 className="text-3xl md:text-4xl font-bold">
-            <span className="text-teal-600">Ready to</span> Feel Better?
+            <span className="text-teal-600">{t.ready_title_prefix}</span> {t.ready_title_suffix}
           </h2>
           <p className="text-gray-600 mt-2 text-sm">
-            Let our specialists help you restore mobility, relieve pain, and get
-            back to what you love.
+            {t.ready_desc_1}
           </p>
           <p className="text-gray-600 text-sm">
-            Your healing journey starts today.
+            {t.ready_desc_2}
           </p>
         </div>
 
@@ -48,13 +49,12 @@ export default function Contact() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
             {/* Left: Info */}
             <div>
-              <p className="text-gray-800 text-lg">Consult With Our</p>
+              <p className="text-gray-800 text-lg">{t.ready_consult_prefix}</p>
               <h3 className="text-3xl font-extrabold text-teal-800">
-                Physiotherapists
+                {t.ready_consult_suffix}
               </h3>
               <p className="text-gray-600 text-sm mt-2 max-w-xs">
-                Let our expert therapists understand your condition and design a
-                personalized treatment plan.
+                {t.ready_consult_desc}
               </p>
               <div className="mt-4 space-y-3">
                 <div className="flex items-center gap-3 text-gray-700 text-sm">
@@ -88,7 +88,7 @@ export default function Contact() {
               )}
               <div>
                 <label className="text-sm font-semibold text-gray-700">
-                  Name*
+                  {t.contact_form_name}
                 </label>
                 <input
                   value={form.name}
@@ -99,7 +99,7 @@ export default function Contact() {
               </div>
               <div>
                 <label className="text-sm font-semibold text-gray-700">
-                  Email*
+                  {t.contact_form_email}
                 </label>
                 <input
                   type="email"
@@ -111,7 +111,7 @@ export default function Contact() {
               </div>
               <div>
                 <label className="text-sm font-semibold text-gray-700">
-                  Phone*
+                  {t.footer_phone_title}*
                 </label>
                 <input
                   type="tel"
@@ -123,7 +123,7 @@ export default function Contact() {
               </div>
               <div>
                 <label className="text-sm font-semibold text-gray-700">
-                  Subject
+                  {t.contact_form_subject}
                 </label>
                 <select
                   value={form.subject}
@@ -138,7 +138,7 @@ export default function Contact() {
               </div>
               <div>
                 <label className="text-sm font-semibold text-gray-700">
-                  Message*
+                  {t.contact_form_message}
                 </label>
                 <textarea
                   value={form.message}
@@ -155,7 +155,7 @@ export default function Contact() {
                   disabled={isPending}
                   className="px-6 py-2 rounded-full bg-teal-600 text-white hover:bg-teal-700 disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2"
                 >
-                  {isPending ? "Sending..." : "Send"}{" "}
+                  {isPending ? "Sending..." : t.contact_form_btn}{" "}
                   <Send className="w-4 h-4" />
                 </button>
                 <button
@@ -171,7 +171,7 @@ export default function Contact() {
                   }
                   className="px-6 py-2 rounded-full border hover:bg-gray-50"
                 >
-                  Cancel
+                  {t.testimonial_cancel}
                 </button>
               </div>
             </form>

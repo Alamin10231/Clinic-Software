@@ -1,16 +1,17 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-// import { RouterProvider } from "react-router-dom";
-// import { RouterProvider } from "react-router;
-import { router } from "../Route.jsx";
 import { RouterProvider } from "react-router";
-import { QueryProvider } from "./Providers/QueryProvider.tsx";
+import { router } from "./routes/router";
+import { QueryProvider } from "./providers/QueryProvider";
+import { LanguageProvider } from "./contexts/LanguageContext";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <QueryProvider>
-      <RouterProvider router={router} />
+      <LanguageProvider>
+        <RouterProvider router={router} />
+      </LanguageProvider>
     </QueryProvider>
   </StrictMode>
 );

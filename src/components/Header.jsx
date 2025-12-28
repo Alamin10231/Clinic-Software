@@ -1,8 +1,10 @@
-import rightsideimage from "../Image/rightheader.png";
-import wpicon from "../Image/icon/logos_whatsapp-icon.png";
+import rightsideimage from "../assets/images/rightheader.png";
+import wpicon from "../assets/images/icon/logos_whatsapp-icon.png";
 import { Link } from "react-router-dom";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export default function Header() {
+  const { t } = useLanguage();
   const phone = import.meta.env.VITE_WHATSAPP_NUMBER || ""; // e.g., 8801XXXXXXXXX
   const msg = encodeURIComponent("Hello! I'd like to book an appointment.");
   const waUrl = phone
@@ -14,17 +16,16 @@ export default function Header() {
       <div className="w-full md:w-1/2 h-auto md:h-[620px] flex flex-col justify-center text-center md:text-left">
         <div>
           <p className="font-medium text-xl md:text-3xl tracking-wide uppercase text-teal-500">
-            Advanced
+            {t.hero_tag}
           </p>
           <h1 className="text-3xl md:text-5xl font-bold text-teal-700">
-            Physiotherapy
+            {t.hero_title}
           </h1>
           <h2 className="mt-2 text-lg md:text-2xl font-semibold text-gray-900">
-            for Pain Relief & Mobility
+            {t.hero_subtitle}
           </h2>
           <p className="mt-4 text-gray-600 max-w-xl mx-auto md:mx-0">
-            Experience expert physiotherapy care in a warm, supportive
-            environment focused on your long-term well-being.
+            {t.hero_desc}
           </p>
         </div>
 
@@ -38,12 +39,12 @@ export default function Header() {
             aria-label="Book on WhatsApp"
           >
             <img className="w-6 h-6" src={wpicon} alt="WhatsApp Icon" />
-            Book on WhatsApp
+            {t.hero_wa_btn}
           </a>
 
           <Link to="/services">
             <button className="px-5 py-3 rounded-3xl border border-teal-600 text-teal-700 hover:bg-teal-50 transition">
-              View Treatments
+              {t.hero_view_btn}
             </button>
           </Link>
         </div>

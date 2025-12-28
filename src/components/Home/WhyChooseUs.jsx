@@ -1,33 +1,32 @@
 import React from "react";
 import { Users, Heart, Lightbulb, Smile } from "lucide-react";
-import icon1 from "../../Image/icon/adoption_12969191 1.svg";
-import icon2 from "../../Image/icon/consultation_10523215.svg";
-import icon3 from "../../Image/icon/idea_17318206.svg";
-import icon4 from "../../Image/icon/worldwide_5723155.svg";
+import icon1 from "../../assets/images/icon/adoption_12969191 1.svg";
+import icon2 from "../../assets/images/icon/consultation_10523215.svg";
+import icon3 from "../../assets/images/icon/idea_17318206.svg";
+import icon4 from "../../assets/images/icon/worldwide_5723155.svg";
+import { useLanguage } from "../../contexts/LanguageContext";
+
 const WhyChooseUs = () => {
+  const { t } = useLanguage();
   const features = [
     {
-      title: "Expert Therapists",
-      description:
-        "Highly trained and certified physiotherapists dedicated to accurate diagnosis and effective treatment.",
+      title: t.choose_expert_title,
+      description: t.choose_expert_desc,
       icon: <img src={icon1} alt="Expert Therapists" className="w-20 h-20" />,
     },
     {
-      title: "Personalized Care",
-      description:
-        "Every treatment plan is tailored to your condition, goals, and lifestyle for maximum recovery.",
+      title: t.choose_care_title,
+      description: t.choose_care_desc,
       icon: <img src={icon2} alt="Personalized Care" className="w-20 h-20" />,
     },
     {
-      title: "Modern Techniques",
-      description:
-        "We use advanced physiotherapy methods and up-to-date clinical practices for better results.",
+      title: t.choose_tech_title,
+      description: t.choose_tech_desc,
       icon: <img src={icon3} alt="Modern Techniques" className="w-20 h-20" />,
     },
     {
-      title: "Friendly Environment",
-      description:
-        "Experience compassionate care in a calm and welcoming clinic that prioritizes your comfort.",
+      title: t.choose_env_title,
+      description: t.choose_env_desc,
       icon: (
         <img src={icon4} alt="Friendly Environment" className="w-20 h-20" />
       ),
@@ -39,13 +38,10 @@ const WhyChooseUs = () => {
       <div className="max-w-6xl mx-auto text-center">
         {/* Header Section */}
         <h2 className="text-4xl font-bold mb-4">
-          <span className="text-teal-600">Why</span> Choose Us
+          <span className="text-teal-600">{t.choose_title_prefix}</span> {t.choose_title_suffix}
         </h2>
         <p className="text-gray-600 max-w-2xl mx-auto mb-12">
-          With a patient-centered approach and evidence-based therapy, we
-          deliver care that truly makes a difference. From accurate assessment
-          to ongoing support, we guide you through every step of your healing
-          journey.
+          {t.choose_desc}
         </p>
 
         {/* Features Grid */}

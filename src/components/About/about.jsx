@@ -1,38 +1,34 @@
 import React from "react";
-import img1 from "../../Image/image 8.png";
-import img3 from "../../Image/image 7.png";
-import img2 from "../../Image/image 9.png";
+import img1 from "../../assets/images/image 8.png";
+import img3 from "../../assets/images/image 7.png";
+import img2 from "../../assets/images/image 9.png";
+import { useLanguage } from "../../contexts/LanguageContext";
+
 export default function About() {
+  const { t } = useLanguage();
   const hero = {
-    title: "Dedicated to Your Recovery",
-    description:
-      "Our clinic combines experienced therapists, modern techniques, and compassionate care to support you on your recovery journey.",
+    title: t.about_hero_title,
+    description: t.about_hero_desc,
   };
 
   const sections = [
     {
-      highlight: "Trusted",
-      title: "Physiotherapy Care",
-      description:
-        "Our hospital is dedicated to delivering high-quality physiotherapy services in a safe and professional environment. With modern facilities and patient‑focused care, we aim to support recovery, improve mobility, and enhance overall quality of life for every individual we serve.",
-      image:
-        img1,
+      highlight: t.about_trusted_highlight,
+      title: t.about_trusted_title,
+      description: t.about_trusted_desc,
+      image: img1,
     },
     {
-      highlight: "Focused Care",
-      title: "for Every Patient",
-      description:
-        "We provide personalized treatment plans, flexible appointment options, and continuous guidance throughout the recovery process. Our goal is to ensure each patient feels supported, informed, and confident at every stage of their therapy journey.",
-      image:
-        img2,
+      highlight: t.about_focused_highlight,
+      title: t.about_focused_title,
+      description: t.about_focused_desc,
+      image: img2,
     },
     {
-      highlight: "Meet Our",
-      title: "Physiotherapy Specialists",
-      description:
-        "Our team consists of experienced and certified physiotherapists who specialize across a variety of conditions. We combine accurate assessment, evidence‑based treatment, and effective communication tailored to individual needs.",
-      image:
-       img3,
+      highlight: t.about_meet_highlight,
+      title: t.about_meet_title,
+      description: t.about_meet_desc,
+      image: img3,
     },
   ];
 

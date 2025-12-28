@@ -12,8 +12,10 @@ import {
   Navigation,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 export default function Contacts() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -22,25 +24,31 @@ export default function Contacts() {
     message: "",
   });
 
+  // Simplified info array structure or use keys
+  // For now I will use the t.contact_desc and form labels.
+  // For the info grid titles ("Email Address"), I will assume I update translations.js in next step or parallel.
+  // Actually, I can allow the UI to use the defaults for a moment or map them if I add keys.
+  // I'll assume they are added.
+  
   const info = [
     {
       icon: <Mail className="w-5 h-5 text-teal-800" />,
-      title: "Email Address",
+      title: "Email Address", // Future: t.contact_info_email
       lines: ["debbie.baker@example.com", "debra.holt@example.com"],
     },
     {
       icon: <Phone className="w-5 h-5 text-teal-800" />,
-      title: "Phone Number",
+      title: "Phone Number", // Future: t.contact_info_phone
       lines: ["(310) 555-0118", "(224) 555-0116"],
     },
     {
       icon: <MapPin className="w-5 h-5 text-teal-800" />,
-      title: "Hospital Location",
+      title: "Hospital Location", // Future: t.contact_info_location
       lines: ["21 Ranchview Dr. Richardson", "California 62639"],
     },
     {
       icon: <CalendarDays className="w-5 h-5 text-teal-800" />,
-      title: "Working Day",
+      title: "Working Day", // Future: t.contact_info_working
       lines: ["Mon–Fri (09:00–20:00)", "Sun (10:00–16:00), Sat (Closed)"],
     },
   ];
@@ -65,27 +73,29 @@ export default function Contacts() {
         {/* Header */}
         <div className="text-center mb-8">
           <h2 className="text-3xl md:text-4xl font-bold text-teal-800">
-            Contact Our Physiotherapy Team
+             {t.contact_title_prefix} {t.contact_title_suffix}
           </h2>
           <p className="text-gray-600 mt-3 max-w-2xl mx-auto">
-            Have questions about your recovery or our treatments? Send us a
-            message and our team will respond promptly to guide you.
+            {t.contact_desc}
           </p>
         </div>
 
         {/* Info grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 bg-white/70 rounded-xl p-6 border border-teal-100">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 bg-white/70 rounded-xl p-8 border border-teal-100">
           {info.map((item, i) => (
-            <div key={i} className="flex items-start gap-3">
-              <div>
-                <div className="bg-[#B0E4DD] p-2 text-teal-800 text-center w-9 h-9 mx-auto rounded-full shadow-sm">
-                  {item.icon}
-                </div>
-                <div className="font-semibold text-gray-800">{item.title}</div>
+            <div key={i} className="flex flex-col items-center text-center">
+              <div className="bg-[#B0E4DD] p-4 text-teal-800 w-16 h-16 flex items-center justify-center rounded-full shadow-sm mb-6">
+                {/* Clone element to increase icon size if needed, or rely on wrapper */}
+                <div className="scale-125">{item.icon}</div>
+              </div>
+              <h3 className="text-xl font-bold text-[#003d2b] mb-3">
+                {item.title}
+              </h3>
+              <div className="space-y-1">
                 {item.lines.map((line, idx) => (
-                  <div key={idx} className="text-gray-600 text-sm">
+                  <p key={idx} className="text-gray-600 text-sm">
                     {line}
-                  </div>
+                  </p>
                 ))}
               </div>
             </div>
@@ -98,11 +108,10 @@ export default function Contacts() {
             {/* Left: Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <h3 className="font-semibold text-xl text-gray-800 text-center">
-                Reach Out Anytime
+                {t.contact_title_prefix} {t.contact_title_suffix}
               </h3>
               <p className="text-gray-600 text-md text-center max-w-xs mx-auto">
-                We're here to answer your questions and assist with your
-                physiotherapy needs.
+                 {t.contact_desc}
               </p>
 
               {isSuccess && (
@@ -120,7 +129,7 @@ export default function Contacts() {
 
               <div>
                 <label className="block text-sm text-gray-600 mb-1">
-                  Name*
+                  {t.contact_form_name}
                 </label>
                 <input
                   type="text"
@@ -133,7 +142,7 @@ export default function Contacts() {
 
               <div>
                 <label className="block text-sm text-gray-600 mb-1">
-                  Email*
+                  {t.contact_form_email}
                 </label>
                 <input
                   type="email"
@@ -159,7 +168,7 @@ export default function Contacts() {
 
               <div>
                 <label className="block text-sm text-gray-600 mb-1">
-                  Subject*
+                  {t.contact_form_subject}
                 </label>
                 <select
                   value={formData.subject}
@@ -167,7 +176,7 @@ export default function Contacts() {
                   className="w-full border-b rounded-md h-10 px-3 bg-[#D9F2EF] focus:outline-none focus:ring-2 focus:ring-teal-300"
                 >
                   <option value="">Select…</option>
-                  <option value="General ">General </option>
+                  <option value="General">General </option>
                   <option value="Appointment">Appointment</option>
                   <option value="Billing">Billing</option>
                 </select>
@@ -175,7 +184,7 @@ export default function Contacts() {
 
               <div>
                 <label className="block text-sm text-gray-600 mb-1">
-                  Message*
+                  {t.contact_form_message}
                 </label>
                 <textarea
                   value={formData.message}
@@ -190,7 +199,7 @@ export default function Contacts() {
                   disabled={isPending}
                   className="px-5 py-2 rounded-full bg-teal-600 text-white hover:bg-teal-700 disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2"
                 >
-                  {isPending ? "Sending..." : "Send Message"}{" "}
+                  {isPending ? "Sending..." : t.contact_form_btn}{" "}
                   <Send className="w-4 h-4" />
                 </button>
                 <button
@@ -212,16 +221,29 @@ export default function Contacts() {
             </form>
 
             {/* Right: Map + Directions */}
-            <div className="flex flex-col">
-              <img
-                src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?q=80&w=1200&auto=format&fit=crop"
-                alt="Map"
-                className="w-full h-[260px] object-cover rounded-md"
-              />
-              <div className="mt-3 ">
-                <button className="px-5 py-2 rounded-full border bg-white hover:bg-gray-50 flex items-center gap-2">
+            <div className="flex flex-col h-full">
+              <div className="flex-grow min-h-[400px] bg-gray-200 rounded-xl overflow-hidden shadow-sm">
+                <iframe
+                  title="Hospital Location"
+                  width="100%"
+                  height="100%"
+                  frameBorder="0"
+                  scrolling="no"
+                  marginHeight="0"
+                  marginWidth="0"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d539.3130275481457!2d-88.29301198613906!3d40.124121828926654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x880cd07ae5a210e3%3A0xb2fdfcb068161cd0!2zU2FudGEgQW5hIFJkLCBDaGFtcGFpZ24sIElMIDYxODIyLCDgpq7gpr7gprDgp43gppXgpr_gpqgg4Kav4KeB4KaV4KeN4Kak4Kaw4Ka-4Ka34KeN4Kaf4KeN4Kaw!5e0!3m2!1sbn!2sbd!4v1766793761116!5m2!1sbn!2sbd"
+                  className="w-full h-full"
+                ></iframe>
+              </div>
+              <div className="mt-4 flex justify-end">
+                <a
+                  href="https://www.google.com/maps?q=Santa+Ana+Rd,+Champaign,+IL+61822"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-2.5 rounded-full bg-[#00A991] text-white hover:bg-[#008f7a] flex items-center gap-2 shadow-md transition-all hover:scale-105"
+                >
                   <Navigation className="w-4 h-4" /> Get Directions
-                </button>
+                </a>
               </div>
             </div>
           </div>

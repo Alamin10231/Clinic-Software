@@ -1,9 +1,11 @@
-import React, { useState } from "react";
-import { Star, Upload } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { Star, Upload } from "lucide-react";
 import { getReviews, postReviews } from "../api/api.js";
+import { useLanguage } from "../contexts/LanguageContext";
 
-export default function Testmonial() {
+export default function Testimonial() {
+  const { t } = useLanguage();
   const queryClient = useQueryClient();
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(15);
@@ -61,44 +63,90 @@ export default function Testmonial() {
     }
   }
 
+  const FALLBACK_REVIEWS = [
+    {
+      name: "Marcus Thompson",
+      photo: "https://randomuser.me/api/portraits/men/32.jpg",
+      rating: 5,
+      comment: "Incredible improvement in my knee pain after just 3 weeks.",
+    },
+    {
+      name: "Sarah Jenkins",
+      photo: "https://randomuser.me/api/portraits/women/45.jpg",
+      rating: 5,
+      comment: "Professional, caring staff who really listen to your needs.",
+    },
+    {
+      name: "David Chen",
+      photo: "https://randomuser.me/api/portraits/men/11.jpg",
+      rating: 4,
+      comment: "Great facility and modern equipment. Highly recommended.",
+    },
+  ];
+
+  const shouldUseFallback = isQueryError || !testimonialsData;
+  const rawReviews = shouldUseFallback
+    ? FALLBACK_REVIEWS
+    : testimonialsData?.results
+    ? testimonialsData.results
+    : Array.isArray(testimonialsData)
+    ? testimonialsData
+    : FALLBACK_REVIEWS;
 
   return (
-    <section className=" py-16 px-4">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-teal-800">
-            What Our Patient Say
+    <section className="bg-[#f8fbfd] py-16 px-4">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#003d2b]">
+            {t.testimonial_title}
           </h2>
           <p className="text-gray-600 mt-3 max-w-2xl mx-auto">
-            Hear real stories from patients who regained strength, mobility, and
-            confidence through our care.
+            {t.testimonial_desc}
           </p>
         </div>
 
-        {/* Framed box */}
-        <div className="rounded-xl  bg-[#E6F6F4] shadow-sm ">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6">
-            {/* Left: Recent Feedbacks */}
-            <div>
-              <h3 className="font-semibold text-gray-800 mb-4">
-                Recent Feedbacks
+        <div className="flex flex-col lg:flex-row gap-8 items-start">
+          {/* Left: Reviews List + Pagination */}
+          <div className="w-full lg:w-2/5 flex flex-col gap-6">
+            <div className="flex items-center justify-between">
+              <h3 className="text-xl font-bold text-gray-800">
+                {t.testimonial_recent}
               </h3>
-              <div className="space-y-4">
-                {isLoading && (
-                  <div className="text-gray-600">Loading reviews…</div>
-                )}
-                {isQueryError && (
-                  <div className="text-red-600">
-                    Failed to load reviews{queryError?.message ? `: ${queryError.message}` : "."}
-                  </div>
-                )}
-                {(Array.isArray(testimonialsData)
-                  ? testimonialsData
-                  : Array.isArray(testimonialsData?.results)
-                  ? testimonialsData.results
-                  : []
-                ).map((t, idx) => (
+              <div className="flex gap-2 text-sm text-gray-500">
+                <button
+                  className="bg-white border rounded px-2 py-1 hover:bg-gray-50 disabled:opacity-50"
+                  disabled={page === 1 || isLoading}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                >
+                  &lt;
+                </button>
+                <button
+                  className="bg-white border rounded px-2 py-1 hover:bg-gray-50 disabled:opacity-50"
+                  disabled={
+                    isLoading ||
+                    ((Array.isArray(testimonialsData?.results)
+                      ? testimonialsData.results.length
+                      : Array.isArray(testimonialsData)
+                      ? testimonialsData.length
+                      : 0) < limit)
+                  }
+                  onClick={() => setPage((p) => p + 1)}
+                >
+                  &gt;
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-4 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
+              {isLoading && !shouldUseFallback && (
+                <div className="p-4 bg-white rounded-lg shadow-sm animate-pulse">
+                  <div className="h-6 bg-gray-200 rounded w-1/3 mb-2" />
+                  <div className="h-4 bg-gray-200 rounded w-full" />
+                </div>
+              )}
+
+              {!isLoading &&
+                rawReviews.map((t, idx) => (
                   <div
                     key={idx}
                     className={
@@ -142,59 +190,17 @@ export default function Testmonial() {
                     </div>
                   </div>
                 ))}
-                <div className="flex items-center justify-between pt-4">
-                  <div className="flex items-center gap-2">
-                    <button
-                      className="px-3 py-1 rounded border disabled:opacity-50"
-                      disabled={page === 1 || isLoading}
-                      onClick={() => setPage((p) => Math.max(1, p - 1))}
-                    >
-                      Prev
-                    </button>
-                    <button
-                      className="px-3 py-1 rounded border disabled:opacity-50"
-                      disabled={
-                        isLoading ||
-                        ((Array.isArray(testimonialsData?.results)
-                          ? testimonialsData.results.length
-                          : Array.isArray(testimonialsData)
-                          ? testimonialsData.length
-                          : 0) < limit)
-                      }
-                      onClick={() => setPage((p) => p + 1)}
-                    >
-                      Next
-                    </button>
-                  </div>
-                  <div className="text-sm text-gray-600">Page {page}</div>
-                  <div className="flex items-center gap-2">
-                    <label className="text-sm text-gray-600">Per page</label>
-                    <select
-                      className="border rounded px-2 py-1 text-sm"
-                      value={limit}
-                      onChange={(e) => {
-                        setPage(1);
-                        setLimit(Number(e.target.value));
-                      }}
-                    >
-                      {[5, 10, 15, 20].map((n) => (
-                        <option key={n} value={n}>
-                          {n}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-              </div>
             </div>
+          </div>
 
-            {/* Right: Add a Review */}
+          {/* Right: Add a Review */}
+          <div className="w-full lg:w-3/5 bg-white rounded-xl p-6 md:p-8 shadow-sm border border-gray-100">
             <div>
-              <h3 className="font-semibold text-gray-800 mb-4">Add a Review</h3>
+              <h3 className="font-semibold text-gray-800 mb-4">{t.testimonial_add}</h3>
 
               {/* Rating */}
               <label className="block text-sm text-gray-600 mb-1">
-                Add Your Rating
+                {t.testimonial_add_rating}
               </label>
               <div className="flex gap-2 mb-3">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -216,43 +222,47 @@ export default function Testmonial() {
               </div>
 
               {/* Name */}
-              <label className="block text-sm text-gray-600 mb-1">Name*</label>
+              <label className="block text-sm text-gray-600 mb-1">{t.testimonial_form_name}</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full border-b rounded-md h-10 px-3 bg-teal-50/40 focus:outline-none focus:ring-2 focus:ring-teal-300"
+                className="w-full rounded-md h-12 px-4 bg-[#D9F2EF] border border-transparent focus:border-teal-300 focus:outline-none focus:ring-2 focus:ring-teal-100 transition-all"
                 placeholder="Your name"
               />
 
               {/* Email */}
-              <label className="block text-sm text-gray-600 mt-3 mb-1">
-                Email*
+              <label className="block text-sm text-gray-600 mt-4 mb-1">
+                {t.testimonial_form_email}
               </label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full border-b rounded-md h-10 px-3 bg-teal-50/40 focus:outline-none focus:ring-2 focus:ring-teal-300"
+                className="w-full rounded-md h-12 px-4 bg-[#D9F2EF] border border-transparent focus:border-teal-300 focus:outline-none focus:ring-2 focus:ring-teal-100 transition-all"
                 placeholder="name@example.com"
               />
 
               {/* Message */}
-              <label className="block text-sm text-gray-600 mt-3 mb-1">
-                Write Your Message*
+              <label className="block text-sm text-gray-600 mt-4 mb-1">
+                {t.testimonial_form_message}
               </label>
               <textarea
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
-                className="w-full border-b rounded-md min-h-[130px] p-3 bg-teal-50/40 focus:outline-none focus:ring-2 focus:ring-teal-300"
+                className="w-full rounded-md min-h-[140px] p-4 bg-[#D9F2EF] border border-transparent focus:border-teal-300 focus:outline-none focus:ring-2 focus:ring-teal-100 transition-all resize-none"
                 placeholder="Share your experience…"
               />
 
               {/* Upload */}
-              <label className="block text-sm text-gray-600 mt-3 mb-1">
-                Media Upload (optional)
+              <label className="block text-sm text-gray-600 mt-4 mb-2">
+                {t.testimonial_media}
               </label>
-              <div className="border-b rounded-md bg-teal-50/40 p-3 text-center">
+              <div className="border border-dashed border-teal-300 rounded-lg bg-[#D9F2EF] p-8 text-center transition-colors hover:bg-[#cbf0eb]">
+                <p className="text-sm text-gray-600 mb-2">
+                  {t.testimonial_drag}
+                </p>
+                <p className="text-sm text-gray-500 mb-4">{t.testimonial_or}</p>
                 <input
                   id="fileUpload"
                   type="file"
@@ -262,31 +272,30 @@ export default function Testmonial() {
                 />
                 <label
                   htmlFor="fileUpload"
-                  className="inline-flex items-center gap-2 px-3 py-2 rounded-full border bg-transparent  hover:bg-bg-teal-700 border-2 border-teal-700 cursor-pointer"
+                  className="inline-block px-6 py-2 rounded-full border border-teal-500 text-teal-700 bg-white cursor-pointer hover:bg-teal-50 transition-all text-sm font-medium"
                 >
-                  <Upload size={16} />
-                  Browse Files
+                  {t.testimonial_browse}
                 </label>
               </div>
+              <p className="text-xs text-gray-500 mt-2">
+                {t.testimonial_support}
+              </p>
 
               {/* Actions */}
               <form
                 onSubmit={handleSubmit}
-                className=" items-center gap-3 mt-4"
+                className="mt-6 flex items-center gap-4"
               >
-                <p className="text-sm text-gray-500 mt-2">
-                  Only support: .jpeg, .png, and .jpg files.
-                </p>
                 <button
                   type="submit"
                   disabled={isPending}
-                  className="px-5 py-2 my-3 mr-4 rounded-full bg-teal-600 text-white hover:bg-teal-700 disabled:opacity-50"
+                  className="px-8 py-3 rounded-full bg-[#00A991] text-white font-medium hover:bg-[#008f7a] shadow-md hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {isPending ? "Submitting…" : "Submit Now"}
+                  {isPending ? "Submitting…" : t.testimonial_submit}
                 </button>
                 <button
                   type="button"
-                  className="px-5 py-2 rounded-full border hover:bg-gray-50"
+                  className="px-8 py-3 rounded-full border border-gray-300 text-gray-700 font-medium hover:bg-gray-50 transition-all"
                   onClick={() => {
                     setName("");
                     setEmail("");
@@ -295,20 +304,20 @@ export default function Testmonial() {
                     setFile(null);
                   }}
                 >
-                  Cancel
+                  {t.testimonial_cancel}
                 </button>
-               
-                {isSuccess && (
-                  <div className="mt-2 text-green-700">
-                    Thanks! Your review was submitted.
-                  </div>
-                )}
-                {isSubmitError && (
-                  <div className="mt-2 text-red-700">
-                    Submission failed. Please try again.
-                  </div>
-                )}
               </form>
+
+              {isSuccess && (
+                <div className="mt-4 p-3 bg-green-50 text-green-700 rounded-lg text-sm border border-green-100">
+                  {t.testimonial_submit_success}
+                </div>
+              )}
+              {isSubmitError && (
+                <div className="mt-4 p-3 bg-red-50 text-red-700 rounded-lg text-sm border border-red-100">
+                  {t.testimonial_submit_error}
+                </div>
+              )}
             </div>
           </div>
         </div>

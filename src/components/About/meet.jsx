@@ -1,7 +1,10 @@
-import doctorimg1 from "../../Image/doctor1.png";
+import doctorimg1 from "../../assets/images/doctor1.png";
 import { useQuery } from "@tanstack/react-query";
 import { getClinicInfo } from "../../api/api.js";
+import { useLanguage } from "../../contexts/LanguageContext";
+
 export default function Meet() {
+  const { t } = useLanguage();
   const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
   const API_ORIGIN = (() => {
     try {
@@ -25,11 +28,10 @@ export default function Meet() {
     <section className="bg-white py-16 px-4">
       <div className="max-w-6xl mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-bold">
-          <span className="text-teal-600">Meet</span> the Team
+          <span className="text-teal-600">{t.meet_title_prefix}</span> {t.meet_title_suffix}
         </h2>
         <p className="text-gray-600 mt-3 max-w-2xl mx-auto">
-          Our experienced physiotherapists are dedicated to providing
-          personalized care and effective treatment for every patient.
+          {t.meet_desc}
         </p>
 
         {isLoading && (
@@ -53,9 +55,9 @@ export default function Meet() {
         )}
         {!isLoading && !isError && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-10">
-            {showdoctorsArray.map((member, idx) => (
+            {/* {showdoctorsArray.map((member, idx) => (
               <div key={idx} className=" rounded-xl  p-4">
-                {/* Teal tile background with overlapping doctor image */}
+                
                 <div className="relative mb-4">
                   <div className=" rounded-2xl h-52 bg-[#B0E4DD]"></div>
                   <img
@@ -82,7 +84,43 @@ export default function Meet() {
                   ))}
                 </div>
               </div>
-            ))}
+            ))} */}
+            {showdoctorsArray.map((member, idx) => (
+  <div key={idx} className="rounded-xl p-4 flex flex-col items-center">
+    
+    {/* Doctor Image */}
+    <div className="w-50 h-60 overflow-hidden rounded-2xl">
+      <img
+        src={
+          member?.photo
+            ? member.photo.startsWith("/")
+              ? API_ORIGIN + member.photo
+              : member.photo
+            : doctorimg1
+        }
+        alt={member.name}
+        className="w-full h-full object-cover drop-shadow-xl"
+      />
+    </div>
+
+    {/* Doctor Name */}
+    <h3 className="text-xl font-bold mt-4 text-center">
+      {member.first_name} {member.last_name}
+    </h3>
+
+    {/* Title */}
+    <p className="text-teal-700 text-sm">{member.title}</p>
+
+    {/* Specialties */}
+    <div className="text-gray-500 text-xs mt-1 text-center">
+      {member.specialties?.map((s) => (
+        <span key={s.id} className="block">
+          {s.name}
+        </span>
+      ))}
+    </div>
+  </div>
+))}
           </div>
         )}
       </div>

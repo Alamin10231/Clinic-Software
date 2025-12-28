@@ -4,7 +4,7 @@ import Contact from "./Contact.jsx";
 import TestimonialSlider from "./TestimonialSlider.jsx";
 import Treatments from "./Treatments.jsx";
 // import Treatments from "./Treatments.jsx";
-import WhyChooseUs from "./WhyChooseUs.js";
+import WhyChooseUs from "./WhyChooseUs.jsx";
 import Working from "./Working";
 
 export default function Home() {

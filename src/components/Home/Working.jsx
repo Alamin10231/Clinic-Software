@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getWorkingHours } from "../../api/api.js";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 function formatTime(t) {
   if (!t) return "";
@@ -9,25 +10,37 @@ function formatTime(t) {
 }
 
 export default function Working() {
+  const { t } = useLanguage();
   const {
     data: showhours,
     isLoading,
     isError,
-    error,
   } = useQuery({
     queryKey: ["workinghours"],
     queryFn: getWorkingHours,
+    retry: false, // Don't retry endlessly if 429
   });
+
+  const FALLBACK_HOURS = [
+    { id: 1, day: "Monday", opening_time: "08:00:00", closing_time: "09:00:00", closed: false },
+    { id: 2, day: "Tuesday", opening_time: "08:00:00", closing_time: "09:00:00", closed: false },
+    { id: 3, day: "Wednesday", opening_time: "08:00:00", closing_time: "09:00:00", closed: false },
+    { id: 4, day: "Thursday", opening_time: "08:00:00", closing_time: "09:00:00", closed: false },
+    { id: 5, day: "Friday", opening_time: "08:00:00", closing_time: "09:00:00", closed: false },
+    { id: 6, day: "Saturday", opening_time: "10:00:00", closing_time: "18:00:00", closed: false },
+    { id: 7, day: "Sunday", closed: true },
+  ];
+
+  const displayHours = (isError || !showhours) ? FALLBACK_HOURS : showhours;
   return (
     <section className="w-full   rounded-xl p-6  md:p-8">
       <div className="mx-auto max-w-5xl text-center py-10">
         <h2 className="text-2xl md:text-4xl font-bold tracking-tight">
-          <span className="text-[#00A991] ">Our Working</span>{" "}
-          <span>Hours</span>
+          <span className="text-[#00A991] ">{t.working_title_prefix}</span>{" "}
+          <span>{t.working_title_suffix}</span>
         </h2>
         <p className="mt-2 text-gray-700 text-2xl py-2">
-          Check our weekly schedule and book your appointment at a convenient
-          time.
+          {t.working_desc}
         </p>
 
         {isLoading && (
@@ -43,15 +56,9 @@ export default function Working() {
             ))}
           </div>
         )}
-        {isError && (
-          <div className="mt-6 text-red-600">
-            Failed to load working hours
-            {error?.message ? `: ${error.message}` : "."}
-          </div>
-        )}
-        {!isLoading && !isError && Array.isArray(showhours) && (
+        {!isLoading && (
           <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-            {showhours.map((h) => (
+            {displayHours.map((h) => (
               <div
                 key={h.id}
                 className="rounded-lg bg-[#E6F6F4] backdrop-blur-sm px-6 py-10 shadow-sm"

@@ -1,6 +1,6 @@
 import React from "react";
-import About from "../component/About/about.jsx";
-import Meet from "../component/About/meet.jsx";
+import About from "../components/About/about.jsx";
+import Meet from "../components/About/meet.jsx";
 
 export default function AboutPage() {
   return (

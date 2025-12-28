@@ -1,5 +1,5 @@
 import React from 'react'
-import Contacts from '../component/Contact/contacts'
+import Contacts from '../components/Contact/contacts'
 
 export default function ContactPage() {
   return (

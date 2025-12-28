@@ -1,6 +1,6 @@
 import React from "react";
-import Services from "../component/Services/Services";
-// import Services from "../component/Services";
+import Services from "../components/Services/Services";
+
 
 export default function ServicesPage() {
   return (

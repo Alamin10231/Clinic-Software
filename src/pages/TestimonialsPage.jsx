@@ -1,10 +1,10 @@
 import React from "react";
-import Testmonial from "../component/Testmonial";
+import Testimonial from "../components/Testimonial";
 
 export default function TestimonialsPage() {
   return (
     <div>
-      <Testmonial />
+      <Testimonial />
     </div>
   );
 }

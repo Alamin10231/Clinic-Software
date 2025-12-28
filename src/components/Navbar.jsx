@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router";
 import { FaBars, FaTimes } from "react-icons/fa";
-import logo from "../../src/Image/logo.png";
+import logo from "../assets/images/logo.png";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export default function Navbar() {
-  const [lang, setLang] = useState("EN");
+  const { language, switchLanguage, t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
@@ -43,7 +44,7 @@ export default function Navbar() {
               navigate("/");
             }}
           >
-            Home
+            {t.nav_home}
           </li>
             <li
             className={itemClass("Services")}
@@ -51,7 +52,7 @@ export default function Navbar() {
               navigate("/services");
             }}
           >
-            Services
+            {t.nav_services}
           </li>
           <li
             className={itemClass("About")}
@@ -59,7 +60,7 @@ export default function Navbar() {
               navigate("/about");
             }}
           >
-            About Us
+            {t.nav_about}
           </li>
         
           <li
@@ -68,7 +69,7 @@ export default function Navbar() {
               navigate("/testmonial");
             }}
           >
-            Testmonial
+            {t.nav_testimonial}
           </li>
           <li
             className={itemClass("Contact")}
@@ -76,7 +77,7 @@ export default function Navbar() {
               navigate("/contact");
             }}
           >
-            Contact
+            {t.nav_contact}
           </li>
         </ul>
 
@@ -84,17 +85,17 @@ export default function Navbar() {
         <div className="hidden md:flex ml-8 items-center gap-1 text-sm font-semibold bg-[#c6f8f1] rounded-4xl">
           <span
             className={`px-3 py-1  text-gray-800 border-2 border-none cursor-pointer  rounded-4xl ${
-              lang === "EN" ? "bg-[#00A991] text-white" : ""
+              language === "EN" ? "bg-[#00A991] text-white" : ""
             }`}
-            onClick={() => setLang("EN")}
+            onClick={() => switchLanguage("EN")}
           >
             EN
           </span>
           <span
             className={`px-3 py-1  text-gray-800 border-2 border-none cursor-pointer  rounded-4xl ${
-              lang === "ES" ? "bg-[#00A991] text-white" : ""
+              language === "ES" ? "bg-[#00A991] text-white" : ""
             }`}
-            onClick={() => setLang("ES")}
+            onClick={() => switchLanguage("ES")}
           >
             ES
           </span>
@@ -127,7 +128,7 @@ export default function Navbar() {
                 setIsOpen(false);
               }}
             >
-              Home
+              {t.nav_home}
             </li>
             <li
               className={itemClass("About")}
@@ -136,7 +137,7 @@ export default function Navbar() {
                 setIsOpen(false);
               }}
             >
-              About Us
+               {t.nav_about}
             </li>
             <li
               className={itemClass("Services")}
@@ -145,7 +146,7 @@ export default function Navbar() {
                 setIsOpen(false);
               }}
             >
-              Services
+               {t.nav_services}
             </li>
             <li
               className={itemClass("Testmonial")}
@@ -154,7 +155,7 @@ export default function Navbar() {
                 setIsOpen(false);
               }}
             >
-              Testmonial
+               {t.nav_testimonial}
             </li>
             <li
               className={itemClass("Contact")}
@@ -163,23 +164,23 @@ export default function Navbar() {
                 setIsOpen(false);
               }}
             >
-              Contact
+               {t.nav_contact}
             </li>
           </ul>
           <div className="mt-3 flex items-center gap-2 text-sm font-semibold bg-[#c6f8f1] rounded-4xl w-max">
             <span
               className={`px-3 py-1 text-gray-800 border-2 border-none cursor-pointer rounded-4xl ${
-                lang === "EN" ? "bg-[#00A991] text-white" : ""
+                language === "EN" ? "bg-[#00A991] text-white" : ""
               }`}
-              onClick={() => setLang("EN")}
+              onClick={() => switchLanguage("EN")}
             >
               EN
             </span>
             <span
               className={`px-3 py-1 text-gray-800 border-2 border-none cursor-pointer rounded-4xl ${
-                lang === "ES" ? "bg-[#00A991] text-white" : ""
+                language === "ES" ? "bg-[#00A991] text-white" : ""
               }`}
-              onClick={() => setLang("ES")}
+              onClick={() => switchLanguage("ES")}
             >
               ES
             </span>

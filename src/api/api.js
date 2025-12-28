@@ -10,6 +10,12 @@ export const api = axios.create({
   },
 });
 
+api.interceptors.request.use((config) => {
+  const lang = localStorage.getItem("app_lang") || "EN";
+  config.params = { ...config.params, lang: lang.toLowerCase() };
+  return config;
+});
+
 // Another GET method following the same shape
 
 export const gettestmonial = async () => {
