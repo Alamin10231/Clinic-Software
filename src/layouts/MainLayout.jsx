@@ -1,25 +1,26 @@
-import React from "react";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import { Outlet, useLocation } from "react-router";
-import bgimage from "../assets/images/image 1.png";
+import React from 'react';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+import { Outlet, useLocation } from 'react-router';
+import bgimage from '../assets/images/image 1.png';
+
 export default function MainLayout() {
   const location = useLocation();
-  const isHome = location.pathname === "/";
-  const isHeader = location.pathname === "/header";
+  const isHome = location.pathname === '/';
+  const isHeader = location.pathname === '/header';
 
   return (
     <div>
       {/* HOME PAGE */}
       {isHome || isHeader ? (
-        <div className="relative w-full h-[850px]">
+        <div className="relative w-full h-[800px] md:h-[700px] lg:h-[850px]">
           {/* Background Image */}
           <div
             className="absolute inset-0 z-0"
             style={{
               backgroundImage: `url(${bgimage})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
             }}
           />
 

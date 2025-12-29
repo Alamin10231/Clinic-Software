@@ -1,21 +1,21 @@
-import { useQuery } from "@tanstack/react-query";
-import { gettestmonial } from "../../api/api.js";
-import img1 from "../../assets/images/Maskgroup.png";
-import img2 from "../../assets/images/Maskgroup (1).png";
-import img3 from "../../assets/images/Maskgroup (2).png";
-import img4 from "../../assets/images/Maskgroup (3).png";
-import img5 from "../../assets/images/image 7.png";
-import img6 from "../../assets/images/image 8.png";
-import { useLanguage } from "../../contexts/LanguageContext";
+import { useQuery } from '@tanstack/react-query';
+import { gettestmonial } from '../../api/api.js';
+import img1 from '../../assets/images/Maskgroup.png';
+import img2 from '../../assets/images/Maskgroup (1).png';
+import img3 from '../../assets/images/Maskgroup (2).png';
+import img4 from '../../assets/images/Maskgroup (3).png';
+import img5 from '../../assets/images/image 7.png';
+import img6 from '../../assets/images/image 8.png';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function Services() {
-  const { t } = useLanguage();
-  const API_BASE = import.meta.env.VITE_API_BASE_URL || "";
+  const { t, language } = useLanguage();
+  const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
   const API_ORIGIN = (() => {
     try {
       return new URL(API_BASE).origin;
     } catch {
-      return "";
+      return '';
     }
   })();
 
@@ -24,40 +24,48 @@ export default function Services() {
     isLoading,
     isError,
   } = useQuery({
-    queryKey: ["services"],
+    queryKey: ['services'],
     queryFn: gettestmonial,
     retry: false,
   });
 
+  console.log('servicesData', servicesData);
+
   const FALLBACK_SERVICES = [
     {
-      title: "Sports Injury Rehabilitation",
-      description: "Recover from sprains, strains, and sports-related injuries with targeted, performance-focused therapy.",
+      title: 'Sports Injury Rehabilitation',
+      description:
+        'Recover from sprains, strains, and sports-related injuries with targeted, performance-focused therapy.',
       photo: img1,
     },
     {
-      title: "Post-Surgical Therapy",
-      description: "Restore strength, mobility, and confidence after surgery through safe, personalized rehabilitation.",
+      title: 'Post-Surgical Therapy',
+      description:
+        'Restore strength, mobility, and confidence after surgery through safe, personalized rehabilitation.',
       photo: img2,
     },
     {
-      title: "Orthopedic Physiotherapy",
-      description: "Effective treatment for joint pain, fractures, and musculoskeletal conditions to improve daily movement.",
+      title: 'Orthopedic Physiotherapy',
+      description:
+        'Effective treatment for joint pain, fractures, and musculoskeletal conditions to improve daily movement.',
       photo: img3,
     },
     {
-      title: "Pain Management Therapy",
-      description: "Reduce chronic or acute pain using evidence-based techniques designed to enhance comfort and function.",
+      title: 'Pain Management Therapy',
+      description:
+        'Reduce chronic or acute pain using evidence-based techniques designed to enhance comfort and function.',
       photo: img4,
     },
     {
-      title: "Manual Therapy & Massage",
-      description: "Hands-on treatment to relieve tension, improve flexibility, and support your body’s natural healing.",
+      title: 'Manual Therapy & Massage',
+      description:
+        'Hands-on treatment to relieve tension, improve flexibility, and support your body’s natural healing.',
       photo: img5,
     },
     {
-      title: "Pediatric Therapy",
-      description: "Specialized care for children to support development, mobility, and independence.",
+      title: 'Pediatric Therapy',
+      description:
+        'Specialized care for children to support development, mobility, and independence.',
       photo: img6,
     },
   ];
@@ -74,13 +82,27 @@ export default function Services() {
 
   const getImageUrl = (item) => {
     if (shouldUseFallback) return item.photo;
-    if (item.photo && item.photo.startsWith("/")) {
+    if (item.photo && item.photo.startsWith('/')) {
       return API_ORIGIN + item.photo;
     }
     return item.photo;
   };
 
   const showLoading = isLoading && !servicesData && !isError;
+
+  const getServiceName = (item) => {
+    if (language === 'ES') {
+      return item.name_es || item.name_eng;
+    }
+    return item.name_eng || item.name_es;
+  };
+
+  const getServiceDescription = (item) => {
+    if (language === 'ES') {
+      return item.description_es || item.description;
+    }
+    return item.description || item.description_es;
+  };
 
   return (
     <section className="py-16 px-4 bg-[#f8fbfd]">
@@ -113,9 +135,11 @@ export default function Services() {
                   className="w-full h-56 md:h-100 object-cover rounded-lg shadow-sm ring-1 ring-gray-200/60"
                 />
                 <h3 className="mt-4 text-2xl font-semibold text-gray-800">
-                  {s.title}
+                  {shouldUseFallback ? s.title : getServiceName(s)}
                 </h3>
-                <p className="text-md text-gray-600 mt-2">{s.description}</p>
+                <p className="text-md text-gray-600 mt-2">
+                  {shouldUseFallback ? s.description : getServiceDescription(s)}
+                </p>
               </div>
             ))}
         </div>
